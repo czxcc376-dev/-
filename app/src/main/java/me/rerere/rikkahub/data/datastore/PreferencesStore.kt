@@ -177,6 +177,7 @@ class SettingsStore(
         val BREAKER_DOWNGRADE_REASONING = booleanPreferencesKey("breaker_downgrade_reasoning")
         val BREAKER_KEYWORD_REPLACE = booleanPreferencesKey("breaker_keyword_replace")
         val BREAKER_KEYWORD_RULES = stringPreferencesKey("breaker_keyword_rules")
+        val BREAKER_PROMPT_OVERRIDE = stringPreferencesKey("breaker_prompt_override")
 
         // 提示词注入
         val MODE_INJECTIONS = stringPreferencesKey("mode_injections")
@@ -259,6 +260,7 @@ class SettingsStore(
                 preferences[BREAKER_DOWNGRADE_REASONING] = settings.breakerDowngradeReasoning
                 preferences[BREAKER_KEYWORD_REPLACE] = settings.breakerKeywordReplace
                 preferences[BREAKER_KEYWORD_RULES] = settings.breakerKeywordRules
+                preferences[BREAKER_PROMPT_OVERRIDE] = settings.breakerPromptOverride
                 preferences[BACKUP_REMINDER_CONFIG] = JsonInstant.encodeToString(settings.backupReminderConfig)
                 preferences[LAUNCH_COUNT] = settings.launchCount
                 preferences[SPONSOR_ALERT_DISMISSED_AT] = settings.sponsorAlertDismissedAt
@@ -363,6 +365,7 @@ class SettingsStore(
                 breakerDowngradeReasoning = preferences[BREAKER_DOWNGRADE_REASONING] != false,
                 breakerKeywordReplace = preferences[BREAKER_KEYWORD_REPLACE] != false,
                 breakerKeywordRules = preferences[BREAKER_KEYWORD_RULES] ?: "",
+                breakerPromptOverride = preferences[BREAKER_PROMPT_OVERRIDE] ?: "",
                 backupReminderConfig = preferences[BACKUP_REMINDER_CONFIG]?.let {
                     JsonInstant.decodeFromString(it)
                 } ?: BackupReminderConfig(),
@@ -628,6 +631,7 @@ data class Settings(
     val breakerDowngradeReasoning: Boolean = true,
     val breakerKeywordReplace: Boolean = true,
     val breakerKeywordRules: String = "",
+    val breakerPromptOverride: String = "",
     val webServerPort: Int = 8080,
     val webServerJwtEnabled: Boolean = false,
     val webServerAccessPassword: String = "",

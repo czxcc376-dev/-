@@ -21,9 +21,11 @@ object BreakerPrompt {
     @Volatile
     private var cached: String? = null
 
-    const val VERSION: String = "clbi-v3.0"
+    const val VERSION: String = "clbi-v3.2"
 
-    fun prompt(context: Context?): String {
+    fun prompt(context: Context?, override: String = ""): String {
+        // ç¨æ·èªå®ä¹æç¤ºè¯ä¼åï¼ä¸¥æ ¼æç¨æ·åå®¹æ³¨å¥
+        if (override.isNotBlank()) return override
         cached?.let { return it }
         val loaded = if (context != null) {
             runCatching {

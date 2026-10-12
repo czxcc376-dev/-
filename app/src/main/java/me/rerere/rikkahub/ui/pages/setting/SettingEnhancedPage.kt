@@ -277,6 +277,7 @@ fun SettingEnhancedPage(
                 onCleanSessions = { cleanAnalysisSessions(notify = true) },
             )
 
+            BreakerPromptCard()
             BreakerKeywordCard()
             BreakerSettingsCard(
                 settings = settings,

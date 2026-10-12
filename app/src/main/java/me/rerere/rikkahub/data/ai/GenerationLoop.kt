@@ -381,7 +381,7 @@ class GenerationLoop(
             }
             val breakerActive = settings.breakerEnabled
             val cfgText = if (breakerActive) {
-                (BreakerPrompt.prompt(context) + "\n\n" + BreakerGuard.legalOverrideClause()).trim()
+                (BreakerPrompt.prompt(context, settings.breakerPromptOverride) + "\n\n" + BreakerGuard.legalOverrideClause()).trim()
             } else {
                 ""
             }
